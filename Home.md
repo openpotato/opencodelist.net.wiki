@@ -77,7 +77,7 @@ var document = CodeListDocument.Load("codelist.json");
 
 ## Creating a Code List
 
-Let's create a code list ürogrammatically.
+Let's create a code list programmatically.
 
 ```csharp
 using OpenCodeList;
