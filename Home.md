@@ -10,7 +10,7 @@ A [.NET](https://dotnet.microsoft.com/) library for parsing and building [OpenCo
 
 ## Installation
 
-The **OpenCodeList.NET** is available on [NuGet](https://www.nuget.org/packages/OpenCodeList.Net) and can be installed via .NET CLI:
+**OpenCodeList.NET** is available on [NuGet](https://www.nuget.org/packages/OpenCodeList.Net) and can be installed via .NET CLI:
 
 ```
 dotnet add package OpenCodeList.Net
