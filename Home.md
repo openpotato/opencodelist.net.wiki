@@ -16,7 +16,7 @@ The **OpenCodeList.NET** is available on [NuGet](https://www.nuget.org/packages/
 dotnet add package OpenCodeList.Net
 ```
 
-## Supported OpenCodeList Version
+## Supported Versions
 
 OpenCodeList.NET exposes version information through two static methods:
 
