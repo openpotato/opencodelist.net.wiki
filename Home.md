@@ -10,17 +10,37 @@ A [.NET](https://dotnet.microsoft.com/) library for parsing and building [OpenCo
 
 ## Installation
 
-**OpenCodeList.NET** is available on [NuGet](https://www.nuget.org/packages/OpenCodeList.Net) and can be installed via .NET CLI:
+Install the package from [NuGet](https://www.nuget.org/packages/opencodelist.net/) using the .NET CLI:
 
-```
+``` bash
 dotnet add package OpenCodeList.Net
 ```
 
-## Supported Versions
+Or using the Package Manager Console in Visual Studio:
+
+``` powershell
+Install-Package OpenCodeList.Net
+```
+
+Or add the package reference directly to your project file:
+
+``` xml
+<ItemGroup>
+  <PackageReference Include="OpenCodeList.Net" Version="x.y.z" />
+</ItemGroup>
+```
+
+Replace `x.y.z` with the desired package version.
+
+## Documentation
+
+The following sections provide a more detailed look at the library.
+
+### Supported Versions
 
 OpenCodeList.NET exposes version information through two static methods:
 
-### GetImplementedVersion()
+#### GetImplementedVersion()
 
 Returns the OpenCodeList specification version implemented by the library.
 
@@ -30,7 +50,7 @@ SemanticVersion version = Document.GetImplementedVersion();
 
 Use this method to determine which OpenCodeList version the library was built against and generates when creating new documents.
 
-### GetMinimumCompatibleVersion()
+#### GetMinimumCompatibleVersion()
 
 Returns the minimum OpenCodeList specification version supported by the library.
 
@@ -40,7 +60,7 @@ SemanticVersion version = Document.GetMinimumCompatibleVersion();
 
 Use this method to determine the oldest OpenCodeList document version that can be processed by the library.
 
-## Loading Documents
+### Loading Documents
 
 Use `DocumentLoader` when you want to load either a code list or a code list set without knowing the type in advance.
 
@@ -75,7 +95,7 @@ Synchronous loading is also available:
 var document = CodeListDocument.Load("codelist.json");
 ```
 
-## Creating a Code List
+### Creating a Code List
 
 Let's create a code list programmatically.
 
@@ -110,7 +130,7 @@ row["sortOrder"] = 1;
 await document.SaveAsync("codelist.json");
 ```
 
-## Saving Documents
+### Saving Documents
 
 Documents can be saved to a file or stream.
 
@@ -135,7 +155,7 @@ Synchronous saving is also available:
 document.Save("codelist.json");
 ```
 
-## Saving Metadata Only
+### Saving Metadata Only
 
 A code list can be saved without its data rows.
 
