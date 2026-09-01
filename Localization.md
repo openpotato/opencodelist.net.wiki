@@ -1,6 +1,6 @@
 # Localization
 
-OpenCodeList.NET supports localized metadata and localized string values using BCP 47 language tags.
+OpenCodeList.NET supports localized metadata and localized string values using [BCP 47 language tags](https://www.rfc-editor.org/info/bcp47). 
 
 The object model distinguishes between language-neutral and localized text through the abstract `LocalizableString` type.
 
