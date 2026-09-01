@@ -109,4 +109,4 @@ column.Language = "de";
 
 ## Validation of language tags
 
-The current library uses the [Enbrea.Bcp47](https://github.com/enbrea/enbrea.bcp47) and [Enbrea.Bcp47.Iana](https://github.com/enbrea/enbrea.bcp47) libraries for language-tag validation. Invalid language tags are reported when `Validate()` is called.
+The current library uses the [Enbrea.Bcp47](https://github.com/enbrea/enbrea.bcp47) library for language-tag validation. Invalid language tags are reported when `Validate()` is called.
