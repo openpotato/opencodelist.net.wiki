@@ -153,7 +153,11 @@ document.SaveAsMetaOnly("countries.meta.json");
 + [[Loading and Saving]]
 + [[Validation and Errors]]
 
-## Related projects
+## Standards
 
 + [OpenCodeList specification](https://openpotato.github.io/opencodelist/en/)
-+ [OpenCodeList.NET repository](https://github.com/openpotato/opencodelist.net)
+
+## Related projects
+
++ [OpenCodeList.Net on NuGet](https://www.nuget.org/packages/OpenCodeList.Net/)
++ [Changelog](https://github.com/openpotato/opencodelist.net/blob/develop/CHANGELOG.md)
