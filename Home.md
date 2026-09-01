@@ -1,6 +1,6 @@
 ## Introduction
 
-A [.NET](https://dotnet.microsoft.com/) library for parsing, validating, building and writing [OpenCodeList](https://openpotato.github.io/opencodelist/en/) documents. 
+**OpenCodeList.NET** is a .NET library for parsing, validating, building and writing [OpenCodeList](https://openpotato.github.io/opencodelist/en/) documents. 
 
 + Supports `.NET 10`.
 + Supports OpenCodeList version `0.4.x`.
