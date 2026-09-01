@@ -35,35 +35,111 @@ Replace `x.y.z` with the desired package version.
 
 ## Quick start
 
-``` csharp
+### Load a document
+
+If the expected document type is already known, use `CodeListDocument` or `CodeListSetDocument` directly:
+
+```csharp
+using OpenCodeList;
+
+var document = CodeListDocument.Load("countries.json");
+```
+
+The asynchronous equivalent is:
+
+```csharp
+using OpenCodeList;
+
+var document = await CodeListDocument.LoadAsync("countries.json");
+```
+
+If the document type is not known in advance, use `CodeListLoader`:
+
+```csharp
+using OpenCodeList;
+
+CodeListBase document = CodeListLoader.Load("document.json");
+
+switch (document)
+{
+    case CodeListDocument codeList:
+        Console.WriteLine($"Code list with {codeList.Rows.Count} rows");
+        break;
+
+    case CodeListSetDocument codeListSet:
+        Console.WriteLine($"Code list set with {codeListSet.DocumentRefs.Count} references");
+        break;
+}
+```
+
+### Build a code list
+
+A `CodeListDocument` contains identification metadata, column definitions, keys, optional foreign keys and data rows.
+
+```csharp
 using OpenCodeList;
 
 var document = new CodeListDocument();
 
 document.Identification.ShortName = "Countries";
-document.Identification.CanonicalUri = new Uri("https://example.org/codelists/countries");
-document.Identification.CanonicalVersionUri = new Uri("https://example.org/codelists/countries/2026");
+document.Identification.CanonicalUri = new Uri("urn:example:countries");
+document.Identification.CanonicalVersionUri = new Uri("urn:example:countries:2026");
 
-var codeColumn = document.Columns.Add<StringColumn>();
-codeColumn.Id = "code";
-codeColumn.Name = NonLocalizedString.Create("Code");
+var code = document.Columns.Add<StringColumn>();
+code.Id = "code";
+code.Name = NonLocalizedString.Create("Code");
 
-var nameColumn = document.Columns.Add<StringColumn>();
-nameColumn.Id = "name";
-nameColumn.Name = NonLocalizedString.Create("Name");
+var name = document.Columns.Add<StringColumn>();
+name.Id = "name";
+name.Name = NonLocalizedString.Create("Name");
 
 var key = document.Keys.Add();
 key.Id = "codeKey";
-key.Columns.Add(codeColumn);
+key.Name = NonLocalizedString.Create("Code key");
+key.Columns.Add(code);
 
 document.DefaultKey = key;
 
-var row = document.Rows.Add();
-row["code"] = "DE";
-row["name"] = "Germany";
+var germany = document.Rows.Add();
+germany["code"] = "DE";
+germany["name"] = "Germany";
 
+var france = document.Rows.Add();
+france["code"] = "FR";
+france["name"] = "France";
+```
+
+### Validate and save
+
+Call `Validate()` before persisting a document you constructed or modified:
+
+```csharp
 document.Validate();
 document.Save("countries.json");
+```
+
+Indented output is enabled by default for file saves. To control indentation explicitly:
+
+```csharp
+document.Save("countries.json", indent: false);
+```
+
+Asynchronous saving is also available:
+
+```csharp
+await document.SaveAsync("countries.json", cancellationToken);
+```
+
+### Meta documents
+
+OpenCodeList supports metadata-only variants of code list and code list set documents.
+
+A code list meta document omits `dataSet`; a code list set meta document omits `referenceSet`.
+
+To serialize an existing document as metadata only:
+
+```csharp
+document.SaveAsMetaOnly("countries.meta.json");
 ```
 
 ## Wiki contents
