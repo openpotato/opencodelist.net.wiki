@@ -114,7 +114,14 @@ france["name"] = "France";
 Call `Validate()` before persisting a document you constructed or modified:
 
 ```csharp
-document.Validate();
+var result = document.Validate(); 
+
+if (!result.IsValid) 
+{ 
+    // Handle validation errors 
+    return; 
+}
+
 document.Save("countries.json");
 ```
 
