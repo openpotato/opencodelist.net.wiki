@@ -163,7 +163,7 @@ document.SaveAsMetaOnly("countries.meta.json");
 
 ## Standards
 
-+ [OpenCodeList specification](https://openpotato.github.io/opencodelist/en/)
++ [OpenCodeList](https://openpotato.github.io/opencodelist/en/) > The OpenCodeList specification
 
 ## Releases
 
